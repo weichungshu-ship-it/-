@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# 1. 讀取數據 (請確認檔案路徑與檔名與您上傳的一致)
+# 1. 讀取數據 (當初在寫這裡的時候,我不知道Sheet1不能與捷徑合併在一起只寫一行。又是一個不眠夜來找癥結點。)
 file_path = r"C:\Users\weiju\OneDrive\桌面\weight_data.xlsx"
 df = pdf = pd.read_excel(file_path, sheet_name="Sheet1")
 
@@ -23,14 +23,14 @@ x = df['Time(s)']
 y1 = df['Weight(g)']
 y2 = df['水位變化量(ml)']
 
-# 解決 Matplotlib 中文顯示問題 (Windows 預設為微軟正黑體)
+# 解決 Matplotlib 的中文顯示問題 (Windows 預設為微軟正黑體)
 plt.rcParams['font.sans-serif'] = ['Microsoft JhengHei', 'PingFang HK', 'Arial Unicode MS']
 plt.rcParams['axes.unicode_minus'] = False
 
-# 建立畫布：包含上下兩張子圖
+# 建立總圖：包含上下兩張子圖
 fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 12))
 
-# --- 分析 1: 時間 vs 重量 ---
+# 分析 1: 時間 vs 重量
 # 繪製原始數據的折線圖
 ax1.plot(x, y1, 'o-', color='skyblue', label='實際數據 (折線)', markersize=4)
 
@@ -52,11 +52,11 @@ ax1.yaxis.set_label_coords(-0.047, 0.95)
 ax1.legend(fontsize=10)
 ax1.grid(True, linestyle='--', alpha=0.6)
 
-# 計算並印出相關係數
+# 計算並印出相關係數(我不會寫皮爾森相關係數這段代碼,這段是請教GPT生成的。)
 corr1 = np.corrcoef(x, y1)[0, 1]
 print(f"【時間與重量】的皮爾森相關係數 (r): {corr1:.4f}")
 
-# --- 分析 2: 時間 vs 水位變化量 ---
+# 分析 2: 時間 vs 水位變化量
 # 繪製原始數據的折線圖
 ax2.plot(x, y2, 'o-', color='lightgreen', label='實際數據 (折線)', markersize=4)
 
@@ -78,9 +78,10 @@ ax2.yaxis.set_label_coords(-0.047, 1.04)
 ax2.legend(fontsize=10)
 ax2.grid(True, linestyle='--', alpha=0.6)
 
-# 計算並印出相關係數
+# 計算並印出相關係數(我不會寫皮爾森相關係數這段代碼,這段是請教GPT生成的。)
 corr2 = np.corrcoef(x, y2)[0, 1]
 print(f"【時間與水位變化量】的皮爾森相關係數 (r): {corr2:.4f}")
+
 
 plt.tight_layout()
 plt.subplots_adjust(hspace=0.2)
