@@ -2,10 +2,8 @@ import serial
 import pandas as pd
 import time
 
-# ===== Arduino COM埠 =====
 arduino = serial.Serial('COM13', 9600)
 
-# 等待Arduino重啟
 time.sleep(2)
 
 # ===== 儲存資料 =====
@@ -46,11 +44,10 @@ except KeyboardInterrupt:
 
     print("停止記錄")
 
-# ===== 存Excel =====
-
+# 存Excel 
 df = pd.DataFrame(data_list)
 
 df.to_excel(
-    r"C:\Users\weiju\OneDrive\桌面\weight_data(2).xlsx",
+    r"C:\Users\weiju\OneDrive\桌面\weight_data.xlsx",
     index=False
 )
